@@ -86,6 +86,7 @@ The premiere date for the anime listed here has not been announced.
 * To be added
 
 ### Winter 2027 Anime
+* [Gacha wo Mawashite Nakama wo Fuyasu](https://gachanime.jp/)
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)
 
 ### Fall 2026 Anime

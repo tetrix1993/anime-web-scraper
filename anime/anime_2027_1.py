@@ -11,6 +11,34 @@ class Winter2027AnimeDownload(MainDownload):
         super().__init__()
 
 
+# Gacha wo Mawashite Nakama wo Fuyasu
+class GachanimeDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Gacha wo Mawashite Nakama wo Fuyasu'
+    keywords = [title, 'Gacha Girls Corps']
+    website = 'https://gachanime.jp/'
+    twitter = 'gachanime_pr'
+    hashtags = ['gachanime']
+    folder_name = 'gachanime'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.gn-news-item',
+                                    title_select='.gn-news-item__title',date_select='.gn-news-item__date',
+                                    id_select=None, id_has_id=False, next_page_select='.gn-nav-arrow--next',
+                                    paging_type=0)
+
+
 # Isekai Tensei Soudouki
 class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
     title = 'Isekai Tensei Soudouki'
