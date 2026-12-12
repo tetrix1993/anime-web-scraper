@@ -92,3 +92,27 @@ class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
 
+
+# Isshiki-san wa Koi wo Shiritai.
+class IsshikisanDownload(Winter2027AnimeDownload, NewsTemplate2):
+    title = 'Isshiki-san wa Koi wo Shiritai.'
+    keywords = [title, 'Isshiki-san Wants to Know About Love', 'isshikisan']
+    website = 'https://isshikisan-anime.com/'
+    twitter = 'isshikisan_pr'
+    hashtags = ['一式さん']
+    folder_name = 'isshikisan'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX)

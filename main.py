@@ -14,6 +14,9 @@ def run():
         if subclass.enabled:
             downloads.append(subclass())
     downloads += [JukishiDownload(), KanteiSkillDownload(), ChiramuneDownload(), YaseinoLastBossDownload()]
+    for subclass in Winter2027AnimeDownload.__subclasses__():
+        if subclass.enabled:
+            downloads.append(subclass())
     process_download(downloads)
 
 
