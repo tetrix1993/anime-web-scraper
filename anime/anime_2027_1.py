@@ -1,0 +1,66 @@
+from anime.main_download import MainDownload, NewsTemplate, NewsTemplate2
+
+
+# Winter 2027 Anime
+class Winter2027AnimeDownload(MainDownload):
+    season = "2027-1"
+    season_name = "Winter 2027"
+    folder_name = '2027-1'
+
+    def __init__(self):
+        super().__init__()
+
+
+# Isekai Tensei Soudouki
+class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
+    title = 'Isekai Tensei Soudouki'
+    keywords = [title, 'Multi-Mind Mayhem']
+    website = 'https://www.soudouki.com/'
+    twitter = 'soudouki_anime'
+    hashtags = ['異世界転生騒動記']
+    folder_name = 'soudouki'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        try:
+            soup = self.get_soup(self.PAGE_PREFIX + 'story/01.html', decode=True)
+            stories = soup.select('.nwu_box a[href]')
+            processed_urls = set()
+            for story in stories:
+                story_url = self.PAGE_PREFIX + story['href'].replace('../', '')
+                if story_url in processed_urls:
+                    continue
+                processed_urls.add(story_url)
+                try:
+                    episode = str(int(story_url.split('/')[-1].split('.')[0])).zfill(2)
+                except:
+                    continue
+                if self.is_image_exists(episode + '_1'):
+                    continue
+                if episode == '01':
+                    ep_soup = soup
+                else:
+                    ep_soup = self.get_soup(story_url)
+                if ep_soup is not None:
+                    images = ep_soup.select('.ph img[src]')
+                    self.image_list = []
+                    for i in range(len(images)):
+                        image_url = self.PAGE_PREFIX + images[i]['src'].split('?')[0]
+                        image_url = self.remove_string(image_url, ['../', 'sn_'])
+                        image_name = episode + '_' + str(i + 1)
+                        self.add_to_image_list(image_name, image_url, to_jpg=True)
+                    self.download_image_list(self.base_folder)
+        except Exception as e:
+            self.print_exception(e)
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX)
+

@@ -85,6 +85,9 @@ pip install -r requirements.txt
 The premiere date for the anime listed here has not been announced.
 * To be added
 
+### Winter 2027 Anime
+* [Isekai Tensei Soudouki](https://www.soudouki.com/)
+
 ### Fall 2026 Anime
 * [Hyouken no Majutsushi ga Sekai wo Suberu II](https://hyouken-anime.com/)
 * [Kashita Maryoku wa "Revo Barai" de Kyousei Choushuu](https://revo-anime.com/)
