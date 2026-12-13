@@ -92,6 +92,7 @@ The premiere date for the anime listed here has not been announced.
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)
 * [Isshiki-san wa Koi wo Shiritai.](https://isshikisan-anime.com/)
 * [Jirai nan desu ka? Chihara-san](https://chiharasan-anime.com/)
+* [Kaketa Tsuki no Mercedes](https://mercedes-anime.com/)
 * [Kekkaishi no Ichirinka](Bride of the Barrier Master)
 * [Kakunaru Ue wa](https://kakunaru-anime.com/)
 * [Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru](https://tenseielf.asmik-ace.co.jp/)

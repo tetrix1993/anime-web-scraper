@@ -199,6 +199,34 @@ class ChiharasanDownload(Winter2027AnimeDownload, NewsTemplate):
                                     a_tag_prefix=self.PAGE_PREFIX + 'news/#')
 
 
+# Kaketa Tsuki no Mercedes
+class MercedesDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Kaketa Tsuki no Mercedes'
+    keywords = [title, 'Mercedes and the Waning Moon']
+    website = 'https://mercedes-anime.com/'
+    twitter = 'mercedes_anime'
+    hashtags = ['欠けた月のメルセデス']
+    folder_name = 'mercedes'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.c-card-news',
+                                    date_select='time', title_select='h3', id_select='a',
+                                    date_func=lambda x: x[0:4] + '.' + x[5:],
+                                    next_page_select='.c-btn-pagination--next', paging_type=3, paging_suffix='?page=%s')
+
+
 # Kekkaishi no Ichirinka
 class IchirinkaDownload(Winter2027AnimeDownload):
     title = 'Kekkaishi no Ichirinka'
