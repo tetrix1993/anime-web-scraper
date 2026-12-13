@@ -116,3 +116,30 @@ class IsshikisanDownload(Winter2027AnimeDownload, NewsTemplate2):
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+
+# Kakunaru Ue wa
+class KakunaruDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Kakunaru Ue wa.'
+    keywords = [title, 'Now That We Draw']
+    website = 'https://kakunaru-anime.com/'
+    twitter = 'kakunaru_anime'
+    hashtags = ['描くなるアニメ']
+    folder_name = 'kakunaru'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.newsList',
+                                    date_select='.newsList__date', title_select='.newsList__title', id_select='a',
+                                    date_func=lambda x: x[0:4] + '.' + x[5:])

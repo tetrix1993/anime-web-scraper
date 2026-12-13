@@ -89,6 +89,7 @@ The premiere date for the anime listed here has not been announced.
 * [Gacha wo Mawashite Nakama wo Fuyasu](https://gachanime.jp/)
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)
 * [Isshiki-san wa Koi wo Shiritai.](https://isshikisan-anime.com/)
+* [Kakunaru Ue wa](https://kakunaru-anime.com/)
 
 ### Fall 2026 Anime
 * [Hyouken no Majutsushi ga Sekai wo Suberu II](https://hyouken-anime.com/)
