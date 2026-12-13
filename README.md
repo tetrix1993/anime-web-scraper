@@ -96,6 +96,7 @@ The premiere date for the anime listed here has not been announced.
 * [Kekkaishi no Ichirinka](Bride of the Barrier Master)
 * [Kakunaru Ue wa](https://kakunaru-anime.com/)
 * [Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru](https://tenseielf.asmik-ace.co.jp/)
+* [Sudachi no Maoujou](https://www.sudachi-anime.com/)
 * [Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made](https://zatsuyofuyo-pr.com/)
 
 ### Fall 2026 Anime

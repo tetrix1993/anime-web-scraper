@@ -359,6 +359,33 @@ class TenseiElfDownload(Winter2027AnimeDownload):
             self.print_exception(e, 'News')
 
 
+# Sudachi no Maoujou
+class SudachiDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Sudachi no Maoujou'
+    keywords = [title, "The Fledgling Demon Lord's Starter Shop"]
+    website = 'https://www.sudachi-anime.com/'
+    twitter = 'sudachi_anime'
+    hashtags = ['すだちアニメ']
+    folder_name = 'sudachi'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.c-news-item',
+                                    title_select='.c-news-item__title', date_select='.c-news-item__date', id_select='a',
+                                    next_page_select='.c-page-nav__right a[href]', paging_type=0)
+
+
 # Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made
 class ZatsuyofuyoDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made'
