@@ -87,6 +87,7 @@ The premiere date for the anime listed here has not been announced.
 
 ### Winter 2027 Anime
 * [Gacha wo Mawashite Nakama wo Fuyasu](https://gachanime.jp/)
+* [Himekishi-sama no Himo](https://himehimo.jp/)
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)
 * [Isshiki-san wa Koi wo Shiritai.](https://isshikisan-anime.com/)
 * [Jirai nan desu ka? Chihara-san](https://chiharasan-anime.com/)

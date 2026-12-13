@@ -39,6 +39,31 @@ class GachanimeDownload(Winter2027AnimeDownload, NewsTemplate):
                                     paging_type=0)
 
 
+# Himekishi-sama no Himo
+class HimehimoDownload(Winter2027AnimeDownload, NewsTemplate2):
+    title = 'Himekishi-sama no Himo'
+    keywords = [title, 'The Kept Man of the Princess Knight', 'himehimo']
+    website = 'https://himehimo.jp/'
+    twitter = 'himehimo0410'
+    hashtags = ['姫騎士様のヒモ']
+    folder_name = 'himehimo'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+
 # Isekai Tensei Soudouki
 class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
     title = 'Isekai Tensei Soudouki'
