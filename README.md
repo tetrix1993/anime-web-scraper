@@ -89,6 +89,7 @@ The premiere date for the anime listed here has not been announced.
 * [Arafoo Kenja no Isekai Seikatsu Nikki](https://arafo-kenja.com/)
 * [Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru](https://boukensha-license-anime.com/)
 * [Gacha wo Mawashite Nakama wo Fuyasu](https://gachanime.jp/)
+* [Game Sekai Tensei Dankatsu](https://dankatsu.com/)
 * [Himekishi-sama no Himo](https://himehimo.jp/)
 * [Isekai Munchkin](https://www.isekai-munchkin.com/)
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)

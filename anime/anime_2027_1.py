@@ -92,6 +92,32 @@ class GachanimeDownload(Winter2027AnimeDownload, NewsTemplate):
                                     paging_type=0)
 
 
+# Game Sekai Tensei Dankatsu
+class DankatsuDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Game Sekai Tensei Dankatsu'
+    keywords = [title, 'Reincarnation in the Game World Dankatsu']
+    website = 'https://dankatsu.com/'
+    twitter = 'dankatsu_anime'
+    hashtags = ['ダン活']
+    folder_name = 'dankatsu'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='article', title_select='h2',
+                                    date_select='time', id_select='a', a_tag_prefix=self.PAGE_PREFIX + 'news/')
+
+
 # Himekishi-sama no Himo
 class HimehimoDownload(Winter2027AnimeDownload, NewsTemplate2):
     title = 'Himekishi-sama no Himo'
