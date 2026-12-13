@@ -387,6 +387,34 @@ class KakunaruDownload(Winter2027AnimeDownload, NewsTemplate):
                                     date_func=lambda x: x[0:4] + '.' + x[5:])
 
 
+# Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai Season 2
+class Medakawa2Download(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai Season 2'
+    keywords = [title, "Medaka Kuroiwa Is Impervious to My Charms", 'medakawa']
+    website = 'https://monaxmedaka.com/'
+    twitter = 'monaxmedaka'
+    hashtags = ['メダかわ']
+    folder_name = 'medakawa2'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.newsList',
+                                    title_select='.newsList__title', date_select='.newsList__date', id_select='a',
+                                    paging_type=0, next_page_select='.wp-pagenavi>*',
+                                    next_page_eval_index_class='current', next_page_eval_index=-1)
+
+
 # Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru
 class TenseiElfDownload(Winter2027AnimeDownload):
     title = 'Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru'

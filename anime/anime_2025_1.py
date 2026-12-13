@@ -1115,7 +1115,7 @@ class KonosukiDownload(Winter2025AnimeDownload, NewsTemplate):
 class MedakawaDownload(Winter2025AnimeDownload, NewsTemplate):
     title = 'Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai'
     keywords = [title, "Medaka Kuroiwa Is Impervious to My Charms", 'medakawa']
-    website = 'https://monaxmedaka.com/'
+    website = 'https://monaxmedaka.com/1st/'
     twitter = 'monaxmedaka'
     hashtags = ['メダかわ']
     folder_name = 'medakawa'
