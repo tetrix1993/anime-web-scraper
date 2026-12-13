@@ -12,6 +12,33 @@ class Winter2027AnimeDownload(MainDownload):
         super().__init__()
 
 
+# Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru
+class BoukenshaLicenseDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru'
+    keywords = [title, "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now"]
+    website = 'https://boukensha-license-anime.com/'
+    twitter = 'BokenshaLicense'
+    hashtags = ['冒険者ライセンス']
+    folder_name = 'boukenshalicense'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.bl_news__item',
+                                    title_select='.bl_news__ttl', date_select='.bl_news__year', id_select='a',
+                                    next_page_select='.next.page-numbers', paging_type=3, paging_suffix='?page=%s')
+
+
 # Gacha wo Mawashite Nakama wo Fuyasu
 class GachanimeDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Gacha wo Mawashite Nakama wo Fuyasu'
