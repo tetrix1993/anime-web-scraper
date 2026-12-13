@@ -118,6 +118,33 @@ class IsshikisanDownload(Winter2027AnimeDownload, NewsTemplate2):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
 
 
+# Jirai nan desu ka? Chihara-san
+class ChiharasanDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Jirai nan desu ka? Chihara-san'
+    keywords = [title, 'Are You a Landmine, Chihara-san?']
+    website = 'https://chiharasan-anime.com/'
+    twitter = 'chihara_anime'
+    hashtags = ['アニメ地原さん']
+    folder_name = 'chiharasan'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='article', title_select='h3',
+                                    date_select='time', id_select=None, id_has_id=True,
+                                    a_tag_prefix=self.PAGE_PREFIX + 'news/#')
+
+
 # Kakunaru Ue wa
 class KakunaruDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Kakunaru Ue wa.'
