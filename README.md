@@ -94,6 +94,7 @@ The premiere date for the anime listed here has not been announced.
 * [Jirai nan desu ka? Chihara-san](https://chiharasan-anime.com/)
 * [Kekkaishi no Ichirinka](Bride of the Barrier Master)
 * [Kakunaru Ue wa](https://kakunaru-anime.com/)
+* [Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made](https://zatsuyofuyo-pr.com/)
 
 ### Fall 2026 Anime
 * [Hyouken no Majutsushi ga Sekai wo Suberu II](https://hyouken-anime.com/)

@@ -278,3 +278,30 @@ class KakunaruDownload(Winter2027AnimeDownload, NewsTemplate):
         self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.newsList',
                                     date_select='.newsList__date', title_select='.newsList__title', id_select='a',
                                     date_func=lambda x: x[0:4] + '.' + x[5:])
+
+
+# Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made
+class ZatsuyofuyoDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made'
+    keywords = [title, 'Magical Buffs: The Support Caster Is Stronger Than He Realized!', 'zatsuyofuyo']
+    website = 'https://zatsuyofuyo-pr.com/'
+    twitter = 'zatsuyofuyo_pr'
+    hashtags = ['雑用付与術師']
+    folder_name = 'zatsuyofuyo'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.news-item', title_select='.title',
+                                    date_select='.date', id_select='a', next_page_select='.next.page-numbers',
+                                    paging_type=0)
