@@ -12,6 +12,31 @@ class Winter2027AnimeDownload(MainDownload):
         super().__init__()
 
 
+# Arafoo Kenja no Isekai Seikatsu Nikki
+class ArafoKenjaDownload(Winter2027AnimeDownload, NewsTemplate2):
+    title = 'Arafoo Kenja no Isekai Seikatsu Nikki'
+    keywords = [title, "The Diary of a Middle-Aged Sage's Carefree Life in Another World", 'arafokenja']
+    website = 'https://arafo-kenja.com/'
+    twitter = 'arafokenja'
+    hashtags = ['アラフォー賢者', 'arafokenja']
+    folder_name = 'arafokenja'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+
 # Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru
 class BoukenshaLicenseDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru'
