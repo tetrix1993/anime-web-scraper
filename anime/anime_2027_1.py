@@ -64,6 +64,34 @@ class HimehimoDownload(Winter2027AnimeDownload, NewsTemplate2):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
 
 
+# Isekai Munchkin
+class MunchkinDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Isekai Munchkin'
+    keywords = [title, 'Otherworldly Munchkin']
+    website = 'https://www.isekai-munchkin.com/'
+    twitter = 'munchkin'
+    hashtags = ['異世界マンチキン', 'munchkin']
+    folder_name = 'munchkin'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.news-list a',
+                                    date_select='.news-item__date', title_select='.news-item__title',
+                                    id_select=None, a_tag_start_text_to_remove='../', a_tag_prefix=self.PAGE_PREFIX,
+                                    next_page_select='.c-pagenavi__link--next', paging_type=3, paging_suffix='?page=%s')
+
+
 # Isekai Tensei Soudouki
 class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
     title = 'Isekai Tensei Soudouki'
