@@ -92,6 +92,7 @@ The premiere date for the anime listed here has not been announced.
 * [Isekai Tensei Soudouki](https://www.soudouki.com/)
 * [Isshiki-san wa Koi wo Shiritai.](https://isshikisan-anime.com/)
 * [Jirai nan desu ka? Chihara-san](https://chiharasan-anime.com/)
+* [Kekkaishi no Ichirinka](Bride of the Barrier Master)
 * [Kakunaru Ue wa](https://kakunaru-anime.com/)
 
 ### Fall 2026 Anime
