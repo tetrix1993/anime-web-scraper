@@ -464,6 +464,34 @@ class SudachiDownload(Winter2027AnimeDownload, NewsTemplate):
                                     next_page_select='.c-page-nav__right a[href]', paging_type=0)
 
 
+# Yuukyuu no Gusha Asley no, Kenja no Susume
+class AsleyDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Yuukyuu no Gusha Asley no, Kenja no Susume'
+    keywords = [title, "The Eternal Fool's Words of Wisdom"]
+    website = 'https://asley-anime.com/'
+    twitter = 'asley_anime'
+    hashtags = ['アニメアズリー ']
+    folder_name = 'asley'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.news__card',
+                                    title_select='.news__card-title', date_select='.news__date', id_select=None,
+                                    next_page_select='.next.page-numbers', paging_type=0,
+                                    next_page_eval_index=-1, next_page_eval_index_class='is-disabled')
+
+
 # Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made
 class ZatsuyofuyoDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made'
