@@ -256,6 +256,16 @@ class MainDownload:
             print(e)
         return response
 
+    @staticmethod
+    def post_json(url, headers=None, data=None, impersonate=False):
+        if headers is None:
+            headers = constants.HTTP_HEADER_USER_AGENT
+        if impersonate:
+            result = requests2.post(url, headers=headers, data=data, impersonate='chrome')
+        else:
+            result = requests.post(url, headers=headers, data=data)
+        return result.json()
+
     def download_image(self, url, filepath_without_extension, headers=None, to_jpg=False, is_mocanews=False,
                        min_width=None, verify=True):
         """

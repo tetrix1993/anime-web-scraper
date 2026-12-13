@@ -1,4 +1,5 @@
 from anime.main_download import MainDownload, NewsTemplate, NewsTemplate2
+from anime.constants import HTTP_HEADER_USER_AGENT
 
 
 # Winter 2027 Anime
@@ -278,6 +279,56 @@ class KakunaruDownload(Winter2027AnimeDownload, NewsTemplate):
         self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.newsList',
                                     date_select='.newsList__date', title_select='.newsList__title', id_select='a',
                                     date_func=lambda x: x[0:4] + '.' + x[5:])
+
+
+# Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru
+class TenseiElfDownload(Winter2027AnimeDownload):
+    title = 'Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru'
+    keywords = [title, 'The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend', 'tenseielf']
+    website = 'https://tenseielf.asmik-ace.co.jp/'
+    twitter = 'tenseielf'
+    hashtags = ['転生エルフ']
+    folder_name = 'tenseielf'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        pass
+
+    def download_news(self):
+        try:
+            results = []
+            news_obj = self.get_last_news_log_object()
+            news_prefix = self.PAGE_PREFIX + 'news/'
+            headers = HTTP_HEADER_USER_AGENT
+            headers['Content-Type'] = 'application/json'
+            graphql_query = '{"query":"query Posts($first:Int!){posts(first:$first,where:{orderby:{field:DATE,'\
+                + 'order:DESC}}){nodes{slug date title}}}","variables":{"first":100}}'
+            json_obj = self.post_json(self.PAGE_PREFIX + 'cms/graphql', headers=headers, data=graphql_query)
+            for item in json_obj['data']['posts']['nodes']:
+                date = item['date'][0:10].replace('-', '.')
+                title = item['title']
+                url = news_prefix + item['slug'] + '/'
+                if news_obj is not None and (news_obj['id'] == url or news_obj['title'] == title
+                                             or date < news_obj['date']):
+                    break
+                results.append(self.create_news_log_object(date, title, url))
+            success_count = 0
+            for result in reversed(results):
+                process_result = self.create_news_log_from_news_log_object(result)
+                if process_result == 0:
+                    success_count += 1
+            if len(results) > 0:
+                self.create_news_log_cache(success_count, results[0])
+        except Exception as e:
+            self.print_exception(e, 'News')
 
 
 # Zatsuyou Fuyo Jutsushi ga Jibun no Saikyou ni Kizuku made
