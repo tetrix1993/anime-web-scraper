@@ -707,6 +707,8 @@ class Tanmoshi2Download(Fall2026AnimeDownload, NewsTemplate2):
     folder_name = 'tanmoshi2'
 
     PAGE_PREFIX = website
+    FINAL_EPISODE = 13
+    IMAGES_PER_EPISODE = 6
 
     def __init__(self):
         super().__init__()
@@ -714,6 +716,7 @@ class Tanmoshi2Download(Fall2026AnimeDownload, NewsTemplate2):
     def run(self):
         self.download_episode_preview()
         self.download_news()
+        self.download_episode_preview_guess()
 
     def download_episode_preview(self):
         try:
@@ -745,6 +748,11 @@ class Tanmoshi2Download(Fall2026AnimeDownload, NewsTemplate2):
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+    def download_episode_preview_guess(self, print_url=False):
+        self.download_guess_core_sys(self.PAGE_PREFIX, self.FINAL_EPISODE, self.IMAGES_PER_EPISODE, 16, 41, 42, 4,
+                                     self.IMAGES_PER_EPISODE, print_url, check_content_length=True,
+                                     more_than_amount=19000)
 
 
 # Tensei shitara Ken deshita II
