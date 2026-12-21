@@ -813,6 +813,8 @@ class ToaruItemDownload(Fall2026AnimeDownload, NewsTemplate2):
     folder_name = 'toaruitem'
 
     PAGE_PREFIX = website
+    FINAL_EPISODE = 11
+    IMAGES_PER_EPISODE = 6
 
     def __init__(self):
         super().__init__()
@@ -820,6 +822,7 @@ class ToaruItemDownload(Fall2026AnimeDownload, NewsTemplate2):
     def run(self):
         self.download_episode_preview()
         self.download_news()
+        self.download_episode_preview_guess()
 
     def download_episode_preview(self):
         try:
@@ -851,6 +854,11 @@ class ToaruItemDownload(Fall2026AnimeDownload, NewsTemplate2):
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+    def download_episode_preview_guess(self, print_url=False):
+        self.download_guess_core_sys(self.PAGE_PREFIX, self.FINAL_EPISODE, self.IMAGES_PER_EPISODE, 13, 21, 29, 3,
+                                     self.IMAGES_PER_EPISODE, print_url, check_content_length=True,
+                                     more_than_amount=19000)
 
 
 # Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru.
