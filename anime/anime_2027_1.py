@@ -484,7 +484,23 @@ class SudachiDownload(Winter2027AnimeDownload, NewsTemplate):
         self.download_news()
 
     def download_episode_preview(self):
-        pass
+        try:
+            soup = self.get_soup(self.PAGE_PREFIX + 'story/')
+            articles = soup.select('.p-story-episode[data-story-panel]')
+            for article in articles:
+                try:
+                    episode = str(int(article['data-story-panel'])).zfill(2)
+                except:
+                    continue
+                self.image_list = []
+                images = article.select('.p-story-episode__thumbs img[src]')
+                for i in range(len(images)):
+                    image_url = self.clear_resize_in_url(images[i]['src'])
+                    image_name = episode + '_' + str(i + 1)
+                    self.add_to_image_list(image_name, image_url)
+                self.download_image_list(self.base_folder)
+        except Exception as e:
+            self.print_exception(e)
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.c-news-item',
