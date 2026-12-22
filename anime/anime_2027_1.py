@@ -406,7 +406,36 @@ class Medakawa2Download(Winter2027AnimeDownload, NewsTemplate):
         self.download_news()
 
     def download_episode_preview(self):
-        pass
+        try:
+            story_url = self.PAGE_PREFIX + 'story/'
+            soup = self.get_soup(story_url)
+            if soup is None:
+                return
+            stories = soup.select('div.wp-pagenavi a.page,div.wp-pagenavi span[aria-current="page"]')
+            for story in stories:
+                try:
+                    episode = str(int(story.select('.pageno')[0].text)).zfill(2)
+                except:
+                    continue
+                if len(episode) == 0:
+                    continue
+                if story.name == 'a':
+                    ep_soup = self.get_soup(story_url + story['href'])
+                else:
+                    ep_soup = soup
+                if self.is_image_exists(episode + '_01'):
+                    continue
+                if ep_soup is None:
+                    continue
+                self.image_list = []
+                images = ep_soup.select('.story__contentImg-swiper-slide img[src]')
+                for i in range(len(images)):
+                    image_name = episode + '_' + str(i + 1).zfill(2)
+                    image_url = self.clear_resize_in_url(images[i]['src'])
+                    self.add_to_image_list(image_name, image_url, to_jpg=True)
+                self.download_image_list(self.base_folder)
+        except Exception as e:
+            self.print_exception(e)
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.newsList',
