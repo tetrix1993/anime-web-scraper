@@ -64,6 +64,57 @@ class BoukenshaLicenseDownload(Winter2027AnimeDownload, NewsTemplate):
                                     next_page_select='.next.page-numbers', paging_type=3, paging_suffix='?page=%s')
 
 
+# Doukyo Shiteiru Kensei no Onna Shishou ga Kawaisugite Mainichi Shiawase desu
+class OnnashishoDownload(Winter2027AnimeDownload, NewsTemplate):
+    title = 'Doukyo Shiteiru Kensei no Onna Shishou ga Kawaisugite Mainichi Shiawase desu'
+    keywords = [title, 'My Sword Saint Master Is Too Cute to Live With!', 'Onna Shisho']
+    website = 'https://onnashisho.deregula.com/'
+    twitter = 'shisho_anime'
+    hashtags = ['アニメ女師匠']
+    folder_name = 'onnashisho'
+
+    PAGE_PREFIX = website
+
+    def __init__(self):
+        super().__init__()
+
+    def run(self):
+        self.download_episode_preview()
+        self.download_news()
+
+    def download_episode_preview(self):
+        try:
+            soup = self.get_soup(self.PAGE_PREFIX)
+            stories = soup.select('.p-top__story-panel')
+            for story in stories:
+                try:
+                    episode = ''
+                    ep_num = story.select('.p-top__story-ep')[0].text
+                    for a in reversed(ep_num):
+                        if a.isnumeric():
+                            episode = a + episode
+                    if len(episode) == 0:
+                        continue
+                    episode = str(int(episode)).zfill(2)
+                    self.image_list = []
+                    images = story.select('.p-top__story-thumb[data-full]')
+                    for i in range(len(images)):
+                        image_url = images[i]['data-full']
+                        image_name = episode + '_' + str(i + 1)
+                        self.add_to_image_list(image_name, image_url, to_jpg=True)
+                    self.download_image_list(self.base_folder)
+                except:
+                    continue
+        except Exception as e:
+            self.print_exception(e)
+
+    def download_news(self):
+        self.download_template_news(page_prefix=self.PAGE_PREFIX, article_select='.c-news-row',
+                                    title_select='.c-news-row__title', date_select='.c-news-row__date',
+                                    id_select='a', paging_type=0, next_page_select='.page-numbers',
+                                    next_page_eval_index_class='current', next_page_eval_index=-1)
+
+
 # Gacha wo Mawashite Nakama wo Fuyasu
 class GachanimeDownload(Winter2027AnimeDownload, NewsTemplate):
     title = 'Gacha wo Mawashite Nakama wo Fuyasu'
