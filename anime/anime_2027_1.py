@@ -1,6 +1,7 @@
 from anime.main_download import MainDownload, NewsTemplate, NewsTemplate2
 from anime.constants import HTTP_HEADER_USER_AGENT
 from datetime import datetime, timedelta
+from bs4 import BeautifulSoup
 import os
 
 
@@ -550,27 +551,42 @@ class TenseiElfDownload(Winter2027AnimeDownload):
     folder_name = 'tenseielf'
 
     PAGE_PREFIX = website
+    HEADERS = None
 
     def __init__(self):
         super().__init__()
+        headers = HTTP_HEADER_USER_AGENT
+        headers['Content-Type'] = 'application/json'
+        self.HEADERS = headers
 
     def run(self):
         self.download_episode_preview()
         self.download_news()
 
     def download_episode_preview(self):
-        pass
+        try:
+            graphql_query = '{"query":"query Stories{stories(first:100,where:{orderby:{field:MENU_ORDER,order:ASC}})'\
+                + '{nodes{menuOrder content}}}"}'
+            json_obj = self.post_json(self.PAGE_PREFIX + 'cms/graphql', headers=self.HEADERS, data=graphql_query)
+            for item in json_obj['data']['stories']['nodes']:
+                episode = str(item['menuOrder']).zfill(2)
+                images = BeautifulSoup(item['content'], 'html.parser').select('img[src]')
+                for i in range(len(images)):
+                    image_name = episode + '_' + str(i + 1)
+                    image_url = self.clear_resize_in_url(images[i]['src'])
+                    self.add_to_image_list(image_name, image_url, to_jpg=True)
+                self.download_image_list(self.base_folder)
+        except Exception as e:
+            self.print_exception(e)
 
     def download_news(self):
         try:
             results = []
             news_obj = self.get_last_news_log_object()
             news_prefix = self.PAGE_PREFIX + 'news/'
-            headers = HTTP_HEADER_USER_AGENT
-            headers['Content-Type'] = 'application/json'
             graphql_query = '{"query":"query Posts($first:Int!){posts(first:$first,where:{orderby:{field:DATE,'\
                 + 'order:DESC}}){nodes{slug date title}}}","variables":{"first":100}}'
-            json_obj = self.post_json(self.PAGE_PREFIX + 'cms/graphql', headers=headers, data=graphql_query)
+            json_obj = self.post_json(self.PAGE_PREFIX + 'cms/graphql', headers=self.HEADERS, data=graphql_query)
             for item in json_obj['data']['posts']['nodes']:
                 date = item['date'][0:10].replace('-', '.')
                 title = item['title']
