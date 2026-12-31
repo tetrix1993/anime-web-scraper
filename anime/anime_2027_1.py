@@ -552,6 +552,8 @@ class TenseiElfDownload(Winter2027AnimeDownload):
 
     PAGE_PREFIX = website
     HEADERS = None
+    FINAL_EPISODE = 12
+    IMAGES_PER_EPISODE = 6
 
     def __init__(self):
         super().__init__()
@@ -604,6 +606,41 @@ class TenseiElfDownload(Winter2027AnimeDownload):
                 self.create_news_log_cache(success_count, results[0])
         except Exception as e:
             self.print_exception(e, 'News')
+
+    def download_episode_preview_guess(self, print_url=False, print_invalid=False):
+        if self.is_image_exists(str(self.FINAL_EPISODE).zfill(2) + '_' + str(self.IMAGES_PER_EPISODE)):
+            return
+
+        folder = self.create_custom_directory('guess')
+        template = self.PAGE_PREFIX + 'cms/wp-content/uploads/%s/%s/TEF_%s_%s.jpg'
+        current_date = datetime.now() + timedelta(hours=1)
+        year = current_date.strftime('%Y')
+        month = current_date.strftime('%m')
+        is_successful = False
+        for i in range(1, self.FINAL_EPISODE + 1):
+            episode = str(i).zfill(2)
+            if self.is_image_exists(episode + '_1') or self.is_image_exists(episode + '_1', folder):
+                continue
+            is_success = False
+            for j in range(self.IMAGES_PER_EPISODE):
+                image_name = episode + '_' + str(j + 1)
+                image_url = (template % (year, month, episode, str(j + 1).zfill(2)))
+                if print_url:
+                    print(image_url)
+                if self.is_valid_url(image_url, is_image=True):
+                    print('VALID - ' + image_url)
+                    self.download_image(image_url, folder + '/' + image_name, to_jpg=True)
+                    is_successful = True
+                    is_success = True
+                elif print_invalid:
+                    print('INVALID - ' + image_url)
+                if not is_success:
+                    break
+            if not is_success:
+                break
+        if is_successful:
+            print(self.__class__.__name__ + ' - Guessed correctly!')
+        return is_successful
 
 
 # Sudachi no Maoujou
