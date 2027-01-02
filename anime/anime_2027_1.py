@@ -292,6 +292,8 @@ class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
     folder_name = 'soudouki'
 
     PAGE_PREFIX = website
+    FINAL_EPISODE = 12
+    IMAGES_PER_EPISODE = 6
 
     def __init__(self):
         super().__init__()
@@ -334,6 +336,11 @@ class SoudoukiDownload(Winter2027AnimeDownload, NewsTemplate2):
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+    def download_episode_preview_guess(self, print_url=False):
+        self.download_guess_core_sys(self.PAGE_PREFIX, self.FINAL_EPISODE, self.IMAGES_PER_EPISODE, 21, 29, 32, 4,
+                                     self.IMAGES_PER_EPISODE, print_url, check_content_length=True,
+                                     more_than_amount=20000)
 
 
 # Isshiki-san wa Koi wo Shiritai.
