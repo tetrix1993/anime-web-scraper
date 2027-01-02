@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Core Sys Image Generator</title>
+		<style>
+			body {
+				background-color: black;
+				color: white;
+				font-family: Calibri, sans-serif;
+			}
+			
+			.coresys-img {
+				width: 300px;
+			}
+		</style>
+		<script src="static/coresys.js"></script>
+	</head>
+	<body onload="initPage()">
+		<div>
+			<label for="prefix">Prefix:</label>
+			<input type="text" id="prefix" name="prefix" style="width: 300px" />
+			<span>/core_sys/images/contents/%1/block/%2/%3.jpg</span><br>
+			<label for="firstNum">First:</label>
+			<input type="number" id="firstNum" name="firstNum" min="0" /> &nbsp;
+			<label for="secondNum">Second:</label>
+			<input type="number" id="secondNum" name="secondNum" min="0" /> &nbsp;
+			<label for="thirdNum">Third:</label>
+			<input type="number" id="thirdNum" name="thirdNum" min="0" /><br>
+			<label for="incrementSecond">Increment Second</label>
+			<input type="number" id="incrementSecond" name="incrementSecond" min="0" style="width: 50px" /> &nbsp;
+			<label for="incrementThird">Increment Third</label>
+			<input type="number" id="incrementThird" name="incrementThird" min="0" style="width: 50px" value="6" /> &nbsp;
+			<label for="imageCount">Image Count</label>
+			<input type="number" id="imageCount" name="imageCount" min="0" style="width: 50px" value="6" /><br>
+			<label for="episodeStart">Episode Start</label>
+			<input type="number" id="episodeStart" name="episodeStart" min="0" style="width: 50px" value="1" /> &nbsp;
+			<label for="episodeEnd">Episode End</label>
+			<input type="number" id="episodeEnd" name="episodeEnd" min="0" style="width: 50px" value="13" /> &nbsp;
+			<button onclick="run()">Go</button>
+		</div>
+		<div id="output">
+		
+		</div>
+	</body>
+</html>

@@ -25,6 +25,8 @@ class ArafoKenjaDownload(Winter2027AnimeDownload, NewsTemplate2):
     folder_name = 'arafokenja'
 
     PAGE_PREFIX = website
+    FINAL_EPISODE = 13
+    IMAGES_PER_EPISODE = 6
 
     def __init__(self):
         super().__init__()
@@ -63,6 +65,11 @@ class ArafoKenjaDownload(Winter2027AnimeDownload, NewsTemplate2):
 
     def download_news(self):
         self.download_template_news(page_prefix=self.PAGE_PREFIX)
+
+    def download_episode_preview_guess(self, print_url=False):
+        self.download_guess_core_sys(self.PAGE_PREFIX, self.FINAL_EPISODE, self.IMAGES_PER_EPISODE, 19, 34, 40, 3,
+                                     self.IMAGES_PER_EPISODE, print_url, check_content_length=True,
+                                     more_than_amount=20000)
 
 
 # Boukensha License wo Hakudatsu sareta Ossan dakedo, Manamusume ga Dekita node Nonbiri Jinsei wo Ouka suru
